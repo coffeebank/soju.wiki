@@ -6,6 +6,25 @@ Feel free to join the Discord if you have any questions:
 
 <br />
 
+### Advanced
+
+To get a direct link, you can also add the url to a `?s=` query parameter like so:
+
+```
+https://soju.▉▉▉▉▉.▉▉/?s=SPOTIFYLINKHERE
+```
+
+Here's a list of query parameters. Many of these can be strung together using `?s=str&sm=str&method=str`.
+
+|Query|Type|Description|
+|:---|:---|:---|
+|?s=|str|Jump straight to processing a Spotify url|
+|?sa=|bool|Run all processing methods for an `?s=` url<br>*see `?method=` for more info*|
+|?sm=|str|Processing method for an `?s=` url<br>*see `?method=` for more info*|
+|?method=|str|Set default processing method for the browsing session<br><ul><li>**api** *(default)*: Uses Spotify Web API to fetch data</li><li>**embed**: Loads a Spotify webpage directly (fallback)</li></ul>|
+
+<br />
+
 ### Spotify License Limitations
 
 Soju fetches copyrighted music data licensed by Spotify. Soju website hosts use an API key from Spotify Web API to license this data for use in Soju.

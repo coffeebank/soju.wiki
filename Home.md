@@ -1,3 +1,11 @@
+## Browser Extensions
+
+[![Add to Firefox](https://img.shields.io/badge/%20Add%20to%20Firefox-▸-FE7C38?style=for-the-badge&logo=firefox&logoColor=white&logoWidth=25)](https://addons.mozilla.org/en-US/firefox/addon/soju-redirect/)
+
+Source code: https://github.com/coffeebank/soju-redirect
+
+<br />
+
 ## Advanced
 
 To get a direct link, you can also add the url to a `?s=` query parameter like so:

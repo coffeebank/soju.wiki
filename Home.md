@@ -1,12 +1,4 @@
-## Notices
-
-Feel free to join the Discord if you have any questions:
-
-[![Join Discord](https://img.shields.io/badge/Support%20Discord-▸-5865F2?style=for-the-badge&logo=discord&logoColor=white&logoWidth=25)](https://coffeebank.github.io/discord)
-
-<br />
-
-### Advanced
+## Advanced
 
 To get a direct link, you can also add the url to a `?s=` query parameter like so:
 
@@ -25,7 +17,21 @@ Here's a list of query parameters. Many of these can be strung together using `?
 
 <br />
 
-### Spotify License Limitations
+## Privacy
+
+The regex parses your Spotify links for track/album/playlist and the item ID. All other parts of the Spotify link are discarded. Cookies from Spotify are not placed until an unmodified Spotify webpage is displayed, either as a fallback when the API fails, or manually fetching from the fallback.
+
+Soju is a static site with no server backend. To provide a secure connection to the Spotify API, Soju fetches/displays all Spotify data to the end user through Netlify Functions and Netlify CDN, which uses AWS Lambda and Cloudflare.
+
+Soju can be considered as a "private frontend for Spotify", particularly as it doesn't require logins, and because Spotify-to-YouTube frontends are arguably only "YouTube frontends that support Spotify links". As an in-between service, Soju allows users increased anonymity than when accessing Spotify content directly. Soju does not run analytics, does not log the music you send, and does not leave cookies (other than the ones from above).
+
+Soju is not a "privacy advocate". Soju does not promise to protect users from "big tech", governments, or Spotify's legal team. Soju, by being a project based around a nonfree service and copyrighted content, has already sacrificed its right to stand for any free/libre values, and is now more a question of not abusing the Spotify links you share with Soju. Regular users also use Soju, who will often gladly exchange privacy for convenience. Soju's main focus is delivering a quality user experience within these constraints, which includes using Vue/JavaScript, accessing/displaying unmodified Spotify webpages where necessary, and relying on Netlify/Cloudflare to stand between you and Spotify. A "privacy frontend" doesn't require "fighting for unlimited, anonymous access to copyrighted content for free". If your threat model depends on avoiding commonplace web technologies and services, then Soju may not be for you.
+
+Soju's code is open-source, and the Node.js scripts are ready, if you would like to adapt it to create an API-only (no-JavaScript) frontend. The [Soju License](https://github.com/coffeebank/soju/blob/master/LICENSE) cannot control what you do with Soju's code outside of the license requirements.
+
+<br />
+
+## Spotify License Limitations
 
 Soju fetches copyrighted music data licensed by Spotify. Soju website hosts use an API key from Spotify Web API to license this data for use in Soju.
 
@@ -37,13 +43,9 @@ Soju fetches copyrighted music data licensed by Spotify. Soju website hosts use 
 
 On page load, a Spotify access token is retrieved using the website host's Spotify API Key via Netlify Functions and cached for use during the session. The Spotify access token is removed when the tab closes, or expires after an hour, whichever comes earlier. Spotify ratelimits requests from users using this access token. All data from the session is cleared when the user closes the tab.
 
-Soju is a static site with no server backend. To provide a secure connection to the Spotify API, Soju fetches and delivers all Spotify data from the API through Netlify Functions and Netlify CDN.
-
 <br />
 
-### 
-
-### Self-Host
+## Self-Host
 
 Soju is free, open source, and self-hostable. However, this comes with some big caveats:
 
@@ -66,7 +68,7 @@ Steps:
 
 <br />
 
-### Development
+## Development
 
 Fork the project, then install all dependencies using `npm install`.
 

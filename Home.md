@@ -33,7 +33,7 @@ Here's a list of query parameters. Many of these can be strung together using `?
 
 The regex parses your Spotify links for track/album/playlist and the item ID. All other parts of the Spotify link are discarded. Cookies from Spotify are not placed until an unmodified Spotify webpage is displayed, either as a fallback when the API fails, or manually fetching from the fallback.
 
-Soju is a static site with no server backend. To provide a secure connection to the Spotify API, Soju fetches/displays all Spotify data to the end user through Netlify Functions and Netlify CDN, which uses AWS Lambda and Cloudflare.
+Soju is a static site with no server backend. To provide a secure connection to the Spotify API and to authenticate all requests, Soju fetches/displays all Spotify data to the end user through Netlify Functions and Netlify CDN, which uses AWS Lambda and Cloudflare.
 
 Soju can be considered as a "private frontend for Spotify", particularly as it lets you access Spotify data without logging in, doesn't track you, and because Spotify-to-YouTube frontends are more "YouTube frontends that support Spotify links". As an in-between service, Spotify does not see that you submitted the songs, as Soju requests the data for you. Soju does not run analytics, does not log the music you send, and does not leave cookies (excluding unmodified Spotify webpages).
 

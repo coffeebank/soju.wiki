@@ -4,6 +4,10 @@
 
 Source code: https://github.com/coffeebank/soju-redirect
 
+Notes:
+* This extension is in early development, and there may be bugs. Feel free to submit issues in the GitHub repo above!
+* In v0.1.x, all Spotify links will open in Soju, which means Spotify Web Player will not work. This will be fixed in v0.2.x.
+
 <br />
 
 ## Advanced
@@ -31,9 +35,9 @@ The regex parses your Spotify links for track/album/playlist and the item ID. Al
 
 Soju is a static site with no server backend. To provide a secure connection to the Spotify API, Soju fetches/displays all Spotify data to the end user through Netlify Functions and Netlify CDN, which uses AWS Lambda and Cloudflare.
 
-Soju can be considered as a "private frontend for Spotify", particularly as it doesn't require logins, and because Spotify-to-YouTube frontends are arguably only "YouTube frontends that support Spotify links". As an in-between service, Soju allows users increased anonymity than when accessing Spotify content directly. Soju does not run analytics, does not log the music you send, and does not leave cookies (other than the ones from above).
+Soju can be considered as a "private frontend for Spotify", particularly as it lets you access Spotify data without logging in, doesn't track you, and because Spotify-to-YouTube frontends are more "YouTube frontends that support Spotify links". As an in-between service, Spotify does not see that you submitted the songs, as Soju requests the data for you. Soju does not run analytics, does not log the music you send, and does not leave cookies (excluding unmodified Spotify webpages).
 
-Soju is not a "privacy advocate". Soju, by being a project based around a nonfree service and copyrighted content, has already sacrificed its right to stand for any free/libre values. Soju does not promise to protect users from "big tech", governments, or Spotify's legal team. If you define a "private frontend" as "giving users unlimited, anonymous access to copyrighted content for free", then Soju will not be for you. If you are willing to pay for Spotify's copyrighted content, then you will be able to use other full-featured FOSS Spotify clients that are privacy-focused. For everyone else, Soju was made to be a quick, no-login service for previewing Spotify links with a comfortable user experience -- which includes using Vue/JavaScript, accessing/displaying unmodified Spotify webpages where necessary, and relying on Netlify/Cloudflare to stand between you and Spotify.
+But, Soju cannot be considered a "Spotify replacement". If you define a "private frontend" as "giving users unlimited, anonymous access to copyrighted content for free", then Soju will not be for you. If you are willing to pay for Spotify's copyrighted content, then you will be able to use other full-featured FOSS Spotify clients. Soju is a quick, no-login service for previewing Spotify links with a comfortable user experience: this includes using Vue/JavaScript, accessing/displaying unmodified Spotify webpages where necessary, and relying on Netlify/Cloudflare to stand between you and Spotify. Soju will try to be privacy-friendly, but does not promise to protect users from "big tech", governments, or Spotify's legal team. If your threat model depends on avoiding commonplace web technologies and services, Soju may not be for you.
 
 Soju's code is open-source, and the Node.js scripts are ready, if you would like to adapt it to create an API-only (no-JavaScript) frontend. The [Soju License](https://github.com/coffeebank/soju/blob/master/LICENSE) cannot control what you do with Soju's code outside of the license requirements.
 

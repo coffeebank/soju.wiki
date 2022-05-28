@@ -35,11 +35,11 @@ The regex parses your Spotify links for track/album/playlist and the item ID. Al
 
 Soju is a static site with no server backend. To provide a secure connection to the Spotify API and to authenticate all requests, Soju fetches/displays all Spotify data to the end user through Netlify Functions and Netlify CDN, which uses AWS Lambda and Cloudflare.
 
-Soju can be considered as a "private frontend for Spotify", particularly as it lets you access Spotify data without logging in, doesn't track you, and because Spotify-to-YouTube frontends are more "YouTube frontends that support Spotify links". As an in-between service, Spotify does not see that you submitted the songs, as Soju requests the data for you. Soju does not run analytics, does not log the music you send, and does not leave cookies (excluding unmodified Spotify webpages).
+Soju can be considered as a "private frontend for Spotify", particularly as it lets you access publicly available free Spotify data without logging in, doesn't track you, and because Spotify-to-YouTube frontends are more "YouTube frontends that support Spotify links". As an in-between service, Spotify does not see that you submitted the songs, as Soju requests the data for you. Soju does not run analytics, does not log the music you send, and does not leave cookies (excluding unmodified Spotify webpages).
 
-But, Soju cannot be considered a "Spotify replacement". If you define a "private frontend" as "giving users unlimited, anonymous access to copyrighted content for free", then Soju will not be for you. If you are willing to pay for Spotify's copyrighted content, then you will be able to use other full-featured FOSS Spotify clients. Soju is a quick, no-login service for previewing Spotify links with a comfortable user experience: this includes using Vue/JavaScript, accessing/displaying unmodified Spotify webpages where necessary, and relying on Netlify/Cloudflare to stand between you and Spotify. Soju will try to be privacy-friendly, but does not promise to protect users from "big tech", governments, or Spotify's legal team. If your threat model depends on avoiding commonplace web technologies and services, Soju may not be for you.
+But, Soju cannot be considered a "Spotify replacement". If you define a "private frontend" as "giving users unlimited, anonymous access to copyrighted content for free" (beyond what can be accessed without an account for free), then Soju will not be for you. Consider a redirector service instead (Spotify links -> another service). If you are willing to pay for Spotify's copyrighted content, then you will be able to use other full-featured FOSS Spotify clients.
 
-Soju's code is open-source, and the Node.js scripts are ready, if you would like to adapt it to create an API-only (no-JavaScript) frontend. The [Soju License](https://github.com/coffeebank/soju/blob/master/LICENSE) cannot control what you do with Soju's code outside of the license requirements.
+Soju is for previewing Spotify links quickly, without logins, and with a comfortable user experience. Soju was made for both non-Spotify users and Spotify users, who may find a need to preview Spotify links, albeit for different reasons. To achieve this, Soju includes using Vue/JavaScript, accessing/displaying unmodified Spotify webpages where necessary, and relying on Netlify/Cloudflare to stand between you and Spotify. Soju will try to be privacy-friendly, but does not promise to protect users from "big tech", governments, or Spotify's legal team. If your threat model depends on avoiding commonplace web technologies and services, Soju may not be for you. Soju's code is open-source, and the Node.js scripts are ready, if you would like to adapt it to create an API-only (no-JavaScript) frontend.
 
 <br />
 
@@ -86,7 +86,9 @@ Fork the project, then install all dependencies using `npm install`.
 
 Copy the `.env.example` file to `.env` and fill in the values.
 
-Run the development server using `netlify dev`. Due to a bug, this currently requires Node 14-16 (not 17) for the server to run properly.
+Run the development server using `netlify dev`.
+- Use `npx` to run Netlify CLI if it's not installed locally.
+- Due to a bug, Netlify CLI currently requires Node 14-16 (not 17) for the server to run properly.
 
 <br />
 
